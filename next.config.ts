@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+    experimental: {
+      viewTransition: true,
+    }
   },
 };
 
