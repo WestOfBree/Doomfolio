@@ -1,36 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import BackToTop from "../../../Components/BackToTop";
 import Nav from "../../../Components/Nav";
+import SpiralDecor from "../../../Components/SpiralDecor";
+import PortfolioGallery from "../../../Components/PortfolioGallery";
 import { theme } from "../../lib";
 
 const Piercings = () => (
   <>
+    <div id="top" tabIndex={-1} className="focus:outline-none" />
     <Nav active="piercings" />
-    <main className="armory-shell mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-10">
-      <p className={theme.eyebrow}>The Piercing Reliquary · Workshop Register</p>
-      <h1 className="font-display mt-5 text-5xl font-bold tracking-tight text-stone-100 sm:text-7xl">Choose your relic.</h1>
-      <p className="mt-5 max-w-2xl text-lg leading-8 text-[#c3b58e]">Consult the register, examine each armory station, and summon a fitting with Paul.</p>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          { area: "Ear", rune: "I", note: "Helix · Conch · Septum" },
-          { area: "Face", rune: "II", note: "Nostril · Brow · Lip" },
-          { area: "Body", rune: "III", note: "Navel · Nipple · Surface" },
-        ].map((item) => (
-          <article key={item.area} className="armory-rack">
-            <span className="armory-rune" aria-hidden="true">{item.rune}</span>
-            <div className="armory-weapon" aria-hidden="true">
-              <span />
-              <i />
-            </div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c4ad72]">{item.area} station</p>
-            <p className="mt-3 text-sm text-stone-400">{item.note}</p>
-            <p className="mt-5 border-t border-[#6f6040]/50 pt-4 text-xs uppercase tracking-[0.16em] text-stone-500">Consultation required</p>
-          </article>
-        ))}
+    <div className="relative isolate overflow-x-clip">
+      <SpiralDecor variant="mixed" className="-left-28 top-72 w-80 rotate-45 opacity-[0.07]" />
+      <SpiralDecor className="-bottom-24 -right-24 w-96 -rotate-12 opacity-[0.07]" />
+    <main className="piercing-catalog mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-10">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className={theme.eyebrow}>Piercing · Witching Hour</p>
+          <h1 className="font-display mt-5 text-5xl font-bold tracking-tight text-stone-100 sm:text-7xl">Piercing, with intention.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-400">Explore piercing placements and get in touch to discuss a safe, considered fitting with Paul.</p>
+        </div>
+        <Image
+          src="/nails.png"
+          alt=""
+          aria-hidden="true"
+          width={2064}
+          height={2752}
+          sizes="(max-width: 640px) 80px, 176px"
+          className="pointer-events-none hidden w-44 shrink-0 opacity-70 sm:block"
+        />
       </div>
-      <div className="mt-10">
-        <Link href="/Booking/piercing" className={theme.accentButton}>Request a relic fitting</Link>
+          <div className="mt-10">
+        <Link href="/Booking/piercing" className={theme.accentButton}>Request a piercing consultation</Link>
       </div>
+      <section className="mt-16" aria-labelledby="piercing-gallery-heading">
+        <h2 id="piercing-gallery-heading" className={theme.sectionHeading}>Piercing portfolio.</h2>
+        <div className="mt-8">
+          <Suspense fallback={<p className="text-stone-400" role="status">Loading portfolio...</p>}>
+            <PortfolioGallery category="Piercing" galleryGridClassName="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" />
+          </Suspense>
+        </div>
+      </section>
     </main>
+    </div>
+    <BackToTop />
   </>
 );
 

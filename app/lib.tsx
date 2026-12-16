@@ -14,15 +14,10 @@ export const paul = {
   tiktok: "https://www.tiktok.com/@doom_xii",
 };
 
-export const portfolio: PortfolioPiece[] = Array.from({ length: 6 }, (_, index) => ({
-  src: `/artists/paul-doom/portfolio/Portfolio (${index + 1}).jpg`,
-  alt: `Tattoo portfolio image ${index + 1} by Paul Doom`,
-}));
-
 export const theme = {
-  eyebrow: "text-xs font-bold uppercase tracking-[0.24em] text-[#b29a64]",
+  eyebrow: "text-xs font-bold uppercase tracking-[0.24em] text-purple-300",
   sectionHeading: "font-display mt-4 text-4xl font-bold tracking-tight text-stone-100 sm:text-6xl",
-  panel: "border border-stone-800 bg-stone-900",
+  panel: "border border-stone-800 bg-[#151314]",
   heading: "text-stone-100",
   muted: "text-stone-400",
   accentText: "text-purple-300",

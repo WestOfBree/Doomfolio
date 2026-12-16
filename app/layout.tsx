@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import LoadingEntrance from "../Components/LoadingEntrance";
 import ParticleBackground from "../Components/ParticleBackground";
 import "./globals.css";
@@ -6,6 +9,8 @@ import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
+config.autoAddCss = false;
 
 export const metadata: Metadata = {
   title: "Paul Doom | Tattoo Artist & Piercer",
@@ -17,23 +22,25 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
     <body className="relative min-h-full isolate">
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
         <ParticleBackground
-          particleColors={["#521889", "#a855f7", "#ffffff"]}
-          particleCount={400}
-          particleSpread={10}
+          particleColors={["#6b21a8", "#a855f7", "#aaa2a0"]}
+          particleCount={180}
+          particleSpread={7}
           speed={0.1}
-          particleBaseSize={150}
-          glow={0.5}
-          twinkle={0.6}
+          particleBaseSize={75}
+          glow={0.25}
+          twinkle={0.35}
           moveParticlesOnHover
           hoverEffect="repel"
           sizeRandomness={1.45}
-          depthOfField={0.55}
+          depthOfField={0.25}
           hoverRadius={85}
           clickBurst={false}
         />
       </div>
       <div className="relative z-10">
-        <LoadingEntrance>{children}</LoadingEntrance>
+        <LoadingEntrance>
+          <ViewTransition default="page-fade">{children}</ViewTransition>
+        </LoadingEntrance>
       </div>
     </body>
   </html>

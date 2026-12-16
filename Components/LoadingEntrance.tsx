@@ -13,20 +13,13 @@ const LoadingEntrance = ({ children }: LoadingEntranceProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const [phase, setPhase] = useState<"loading" | "finishing" | "fading" | "ready">("loading");
-  const isEntranceRoute = pathname === "/" || pathname === "/choose-your-path";
+  const [hasNavigated, setHasNavigated] = useState(pathname !== "/");
+  if (pathname !== "/" && !hasNavigated) setHasNavigated(true);
+  const isEntranceRoute = pathname === "/";
+  const showEntrance = isEntranceRoute && !hasNavigated && phase !== "ready";
 
   useEffect(() => {
-    if (!isEntranceRoute) {
-      const leaveTimer = window.setTimeout(() => setPhase("ready"), 0);
-      return () => window.clearTimeout(leaveTimer);
-    }
-
-    const bypassHome = pathname === "/" && sessionStorage.getItem("doom-bypass-home") === "true";
-    if (bypassHome) {
-      sessionStorage.removeItem("doom-bypass-home");
-      const bypassTimer = window.setTimeout(() => setPhase("ready"), 0);
-      return () => window.clearTimeout(bypassTimer);
-    }
+    if (!isEntranceRoute || hasNavigated) return;
 
     const resetTimer = window.setTimeout(() => setPhase("loading"), 0);
     let minimumElapsed = false;
@@ -37,7 +30,7 @@ const LoadingEntrance = ({ children }: LoadingEntranceProps) => {
       if (!minimumElapsed || !pageLoaded || finishTimer) return;
       setPhase("finishing");
       finishTimer = setTimeout(() => {
-        if (pathname === "/") router.replace("/choose-your-path");
+        if (pathname === "/") router.replace("#/");
         setPhase("fading");
         finishTimer = setTimeout(() => {
           setPhase("ready");
@@ -62,15 +55,15 @@ const LoadingEntrance = ({ children }: LoadingEntranceProps) => {
       clearTimeout(minimumTimer);
       clearTimeout(finishTimer);
     };
-  }, [pathname, router, isEntranceRoute]);
+  }, [pathname, router, isEntranceRoute, hasNavigated]);
 
   return (
     <>
-      {isEntranceRoute && phase !== "ready" && (
+      {showEntrance && (
         <div
           id="loading-screen"
           role="status"
-          className={`fixed inset-0 z-[56] flex min-h-dvh flex-col items-center justify-center px-6 text-center ${
+          className={`fixed inset-0 z-56 flex min-h-dvh flex-col items-center justify-center px-6 text-center ${
             phase === "fading"
               ? "entrance-loader-fade bg-[#100e11]"
               : "bg-[#100e11]/80 backdrop-blur-[1px]"
@@ -83,7 +76,7 @@ const LoadingEntrance = ({ children }: LoadingEntranceProps) => {
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-purple-300">Summoning the ink realm...</p>
         </div>
       )}
-      <div id="site-content" className={isEntranceRoute && phase !== "ready" ? "invisible" : undefined}>
+      <div id="site-content" className={showEntrance ? "invisible" : undefined}>
         {children}
       </div>
       <noscript>

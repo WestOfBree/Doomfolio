@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import type { ServiceType } from "../app/lib";
 import { paul, theme } from "../app/lib";
@@ -21,11 +21,11 @@ interface FieldProps {
 type Status = "idle" | "submitting" | "success" | "error" | "not-configured";
 
 const fieldClass =
-  "mt-2 w-full scheme-dark rounded-md border border-neutral-700 bg-neutral-950 px-4 py-3 text-base text-neutral-100 placeholder:text-neutral-600 transition-colors focus:border-purple-500 focus-visible:outline-2 focus-visible:outline-purple-400";
+  "mt-2 w-full scheme-dark border border-neutral-700 bg-neutral-950 px-4 py-3 text-base text-neutral-100 placeholder:text-neutral-600 transition-colors focus:border-purple-500 focus-visible:outline-2 focus-visible:outline-purple-400";
 
 const labelClass = "text-sm font-semibold uppercase tracking-widest text-neutral-300";
 
-const fileClass = `${fieldClass} text-sm file:mr-3 file:cursor-pointer file:rounded file:border-0 file:bg-purple-600 file:px-3 file:py-1 file:text-sm file:font-semibold file:text-white hover:file:bg-purple-500`;
+const fileClass = `${fieldClass} text-sm file:mr-3 file:cursor-pointer file:border-0 file:bg-purple-700 file:px-3 file:py-1 file:text-sm file:font-semibold file:text-white hover:file:bg-purple-600`;
 
 const Field = ({ id, label, required, wide, children }: FieldProps) => (
   <div className={wide ? "sm:col-span-2" : undefined}>
@@ -64,6 +64,7 @@ const YesNo = ({ name, legend }: { name: string; legend: string }) => (
 
 const BookingForm = ({ serviceType }: BookingFormProps) => {
   const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -107,12 +108,12 @@ const BookingForm = ({ serviceType }: BookingFormProps) => {
     return (
       <div
         role="status"
-        className="w-full max-w-4xl rounded-lg border border-purple-900/60 bg-linear-to-b from-neutral-900 to-purple-950/60 p-8 text-center"
+        className="w-full max-w-4xl border border-purple-900/60 bg-linear-to-b from-neutral-900 to-purple-950/60 p-8 text-center"
       >
-        <h2 className={`font-display text-4xl ${theme.heading}`}>Summon received</h2>
+        <h2 className={`font-display text-4xl ${theme.heading}`}>Request received</h2>
         <p className={`mt-2 ${theme.muted}`}>
-          The signal has reached the tower. This is <strong className="text-neutral-100">not yet an official appointment</strong>.
-          A member of the crew will contact you to finalize the quest.
+          This is <strong className="text-neutral-100">not yet an official appointment</strong>.
+          Paul will contact you to discuss your request.
         </p>
       </div>
     );
@@ -120,26 +121,27 @@ const BookingForm = ({ serviceType }: BookingFormProps) => {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       encType="multipart/form-data"
-      className={`grid w-full min-w-0 max-w-4xl gap-6 rounded-lg border-t-2 border-t-purple-500 p-6 sm:grid-cols-2 sm:p-10 ${theme.panel}`}
+      className={`grid w-full min-w-0 max-w-4xl gap-6 border-t-2 border-t-purple-700 p-6 sm:grid-cols-2 sm:p-10 ${theme.panel}`}
     >
       <div
         role="note"
-        className="rounded-md border-2 border-amber-500/70 bg-amber-950/30 p-4 sm:col-span-2"
+        className="border border-purple-900/70 bg-purple-950/30 p-4 sm:col-span-2"
       >
-        <p className="text-sm font-bold uppercase tracking-widest text-amber-400">
-          Quest warning
+        <p className="text-sm font-bold uppercase tracking-widest text-purple-300">
+          Before you submit
         </p>
         <p className="mt-1 text-sm text-neutral-100">
           This form is <strong>NOT</strong> an official appointment. It is only a
-          summon for a consultation. A member of the crew will reach out to
-          confirm whether the quest can begin.
+          request for consultation. Paul will reach out to discuss availability
+          and next steps.
         </p>
       </div>
 
       <h2 className={`font-display text-4xl sm:col-span-2 ${theme.heading}`}>
-        {serviceType === "tattoo" ? "Tattoo Quest" : "Piercing Quest"}
+        {serviceType === "tattoo" ? "Tattoo details" : "Piercing details"}
       </h2>
       <input type="hidden" name="_subject" defaultValue="" />
       <input type="hidden" name="serviceType" value={serviceType} />
@@ -209,12 +211,16 @@ const BookingForm = ({ serviceType }: BookingFormProps) => {
       </div>
 
       <SlingButton
-        type="submit"
+        onSend={() => formRef.current?.requestSubmit()}
+        ariaLabel={status === "submitting" ? "Sending booking request" : "Send booking request"}
         disabled={status === "submitting"}
-        className={`py-3! text-base! sm:col-span-2 disabled:cursor-not-allowed disabled:opacity-60`}
-      >
-        {status === "submitting" ? "Sending the summon..." : "Send"}
-      </SlingButton>
+        padColor="#d7d1cb"
+        iconColor="#151314"
+        accentColor="#a855f7"
+        wellColor="#252122"
+        bandColor="#5a5253"
+        className="sm:col-span-2 justify-self-center disabled:cursor-not-allowed disabled:opacity-60"
+      />
     </form>
   );
 };
